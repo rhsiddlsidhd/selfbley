@@ -10,8 +10,13 @@ interface MemoProps {
   animate?: TargetAndTransition;
   transition?: Transition;
   onClick?: () => void;
-  onMouseEnter?: () => void;
-  onMouseLeave?: () => void;
+  onPointerEnter?: (e: React.PointerEvent) => void;
+  onPointerLeave?: (e: React.PointerEvent) => void;
+  onPointerUp?: (e: React.PointerEvent) => void;
+  onKeyDown?: (e: React.KeyboardEvent) => void;
+  role?: string;
+  tabIndex?: number;
+  "aria-expanded"?: boolean;
   $top?: number;
   $left?: number;
   style?: React.CSSProperties;
@@ -27,23 +32,33 @@ const Memo = ({
   $left,
   $top,
   onClick,
-  onMouseEnter,
-  onMouseLeave,
+  onPointerEnter,
+  onPointerLeave,
+  onPointerUp,
+  onKeyDown,
+  role,
+  tabIndex,
+  "aria-expanded": ariaExpanded,
   style,
 }: MemoProps) => {
   const mode = useScreenStore((state) => state.mode);
   return (
     <MemoBox
       style={{
-        cursor: onClick || onMouseEnter || onMouseLeave ? "pointer" : "none",
+        cursor: onClick || onPointerEnter || onPointerUp ? "pointer" : "none",
         ...style,
       }}
       initial={initial}
       animate={animate}
       transition={transition}
       onClick={onClick}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onPointerUp={onPointerUp}
+      onKeyDown={onKeyDown}
+      role={role}
+      tabIndex={tabIndex}
+      aria-expanded={ariaExpanded}
       $mode={mode}
       $left={$left}
       $top={$top}
@@ -61,7 +76,8 @@ const MemoBox = styled(motion.div)<Props>`
   font-size: ${({ theme }) => theme.FONT_SIZE.clamp5};
   position: absolute;
   display: flex;
-  top: ${({ $top }) => `${$top}%`};
+  /* 위쪽에 붙는 메모가 고정 헤더에 가리지 않게 한다. */
+  top: ${({ $top }) => `max(${$top}%, var(--header-height))`};
   left: ${({ $mode, $left }) =>
     $mode !== "desktop" ? `calc(100% / 6 * 1)` : `calc(100% / 6 * ${$left})`};
   word-break: keep-all;

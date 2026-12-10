@@ -24,6 +24,7 @@ const Container = styled.div`
   position: fixed;
   top: 0;
   left: 0;
+  height: var(--header-height);
   display: flex;
   background-color: #1b19176f;
   padding: 0.5rem 0;

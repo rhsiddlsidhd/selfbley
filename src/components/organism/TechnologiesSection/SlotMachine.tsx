@@ -35,10 +35,15 @@ const SlotMachine = ({
         animate={{
           y: `-${activeIndex * (100 / 3)}%`,
         }}
-        onMouseEnter={handleHoverStart}
-        onMouseLeave={handleHoverEnd}
-        onTouchStart={handleHoverStart}
-        onTouchEnd={handleHoverEnd}
+        // 마우스는 hover로, 터치는 탭할 때마다 아이콘 패널을 열고 닫는다.
+        // 예전에는 누르고 있는 동안에만 열려서 손을 떼면 바로 닫혔다.
+        onPointerEnter={(e) => e.pointerType === "mouse" && handleHoverStart()}
+        onPointerLeave={(e) => e.pointerType === "mouse" && handleHoverEnd()}
+        onPointerUp={(e) => {
+          if (e.pointerType === "mouse") return;
+          if (isHover) handleHoverEnd();
+          else handleHoverStart();
+        }}
       >
         {marqueeSkillsKeys.map((k, idx) => {
           const isCenter = idx === centerIndex;
@@ -53,7 +58,8 @@ const SlotMachine = ({
               <div
                 style={{
                   position: "relative",
-                  fontSize: isCenter ? "4vw" : "3vw",
+                  // 좁은 화면에서 vw만으로는 글자가 너무 작아져서 최소 크기를 둔다.
+                  fontSize: isCenter ? "max(1.25rem, 4vw)" : "max(1rem, 3vw)",
                   fontWeight: isCenter ? "bold" : "lighter",
                 }}
               >

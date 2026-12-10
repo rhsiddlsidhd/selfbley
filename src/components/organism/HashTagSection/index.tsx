@@ -36,7 +36,8 @@ export default HashTagSection;
 
 const Container = styled.section`
   position: relative;
-  height: 100vh;
+  height: 100dvh;
+  padding-top: var(--header-height);
   display: flex;
   flex-direction: column;
   justify-content: center;

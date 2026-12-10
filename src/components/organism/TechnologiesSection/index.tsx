@@ -60,6 +60,9 @@ const TechnologiesSection: React.FC = () => {
     centerIndex,
   } = useSlot();
 
+  // + 버튼은 반쯤 화면 밖에 있다가 hover하면 들어온다. hover가 없는 터치 기기에서는 처음부터 다 보이게 둔다.
+  const canHover = window.matchMedia("(hover: hover)").matches;
+
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -109,7 +112,7 @@ const TechnologiesSection: React.FC = () => {
         <AnimatePresence>
           {isSticky && (
             <ButtonWrapper
-              initial={{ x: "50%", opacity: 0 }}
+              initial={{ x: canHover ? "50%" : 0, opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               whileHover={{ x: 0 }}
@@ -141,7 +144,7 @@ const ContentWrapper = styled(motion.div)`
 `;
 const MarqueeContainer = styled.div`
   position: absolute;
-  top: 0;
+  top: var(--header-height);
   left: 0;
   z-index: -1;
 `;
@@ -156,13 +159,15 @@ const StickySection = styled.div`
   ${({ theme }) => theme.FLEX_CENTER}
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   z-index: 5;
 `;
 
 const ButtonWrapper = styled(motion.div)`
   ${({ theme }) => theme.responseWidth(0.25)};
+  /* 좁은 화면에서도 누를 수 있는 최소 크기 */
+  min-width: 44px;
   height: 50%;
   position: absolute;
   right: 0;
@@ -172,6 +177,12 @@ const IconWrapper = styled(motion.div)`
   position: absolute;
   bottom: 0;
   right: 0;
+
+  /* 768px 이하에는 오른쪽 아래에 고정 햄버거 버튼이 있다(MobileHeader의 FixedButton:
+     bottom 2rem, 너비 100vw / 12). 아이콘이 버튼에 가리거나 화면 끝에서 잘리지 않게 버튼 위로 올린다. */
+  @media (max-width: 768px) {
+    bottom: calc(2rem + 100vw / 12 + 0.5rem);
+  }
   display: flex;
   justify-content: end;
   flex-wrap: wrap;

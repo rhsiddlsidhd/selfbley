@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { motion } from "motion/react";
 
 import useProjectStore, { ProjectModel } from "../../stores/projectStore";
-import { getProjectApi } from "../../api/projectApi";
+import db from "../../../db.json";
 import FilterGroup from "../../components/molecules/FilterGroup";
 import ProjectAside from "../../components/organism/ProjectAside";
 import ProjectSection from "../../components/organism/ProjectSection";
@@ -25,11 +25,7 @@ const ProjectsPage = () => {
   };
 
   useEffect(() => {
-    const getProjectDataApi = async (): Promise<void> => {
-      const res = await getProjectApi();
-      setProject(res.success ? res.data : []);
-    };
-    getProjectDataApi();
+    setProject(db.projects as ProjectModel[]);
 
     return () => clearState();
   }, [setProject, clearState]);

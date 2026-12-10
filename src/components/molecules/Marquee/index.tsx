@@ -57,8 +57,11 @@ const MarqueeContainer = styled.div<{
   justify-content: ${({ $reverse }) => ($reverse ? "end" : "start")};
   transform: ${({ $deg }) => `rotate(${$deg}deg)`};
 
+  /* 기본 크기는 너비로만 정해서 가로 화면에서 섹션 높이를 넘었다. 화면 높이의 35%를 상한으로 둔다. */
   font-size: ${({ theme, $fontSize }) =>
-    $fontSize ? theme.FONT_SIZE[$fontSize] : "clamp(4rem, 25vw, 14rem)"};
+    $fontSize
+      ? theme.FONT_SIZE[$fontSize]
+      : "min(clamp(4rem, 25vw, 14rem), 35dvh)"};
   /* overflow: hidden; */
 `;
 
@@ -67,4 +70,9 @@ const MarqueeTrack = styled(motion.div)<{ $bgColor?: COLORS_KEY }>`
   display: flex;
   background-color: ${({ theme, $bgColor }) =>
     $bgColor ? theme.COLORS[$bgColor] : theme.COLORS.black};
+
+  /* 반복 문구 사이 간격. gap 대신 항목마다 같은 여백을 줘야 -50% 이동 시 이음매가 맞는다. */
+  & > * {
+    padding-right: 0.5em;
+  }
 `;
