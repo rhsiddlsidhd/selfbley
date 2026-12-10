@@ -9,6 +9,15 @@ const GlobalStyle = createGlobalStyle`
             display: none;
         }
     }
+    /* 고정 헤더 높이. 헤더는 768px보다 넓을 때만 위에 있다(useScreenMode, MobileHeader 참고). */
+    :root {
+      --header-height: 0px;
+    }
+    @media (min-width: 769px) {
+      :root {
+        --header-height: 2.625rem;
+      }
+    }
     body{
       background-color: black;
       color: white;

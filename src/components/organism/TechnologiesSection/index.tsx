@@ -144,7 +144,7 @@ const ContentWrapper = styled(motion.div)`
 `;
 const MarqueeContainer = styled.div`
   position: absolute;
-  top: 0;
+  top: var(--header-height);
   left: 0;
   z-index: -1;
 `;

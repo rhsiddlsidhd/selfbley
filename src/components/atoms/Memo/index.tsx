@@ -76,7 +76,8 @@ const MemoBox = styled(motion.div)<Props>`
   font-size: ${({ theme }) => theme.FONT_SIZE.clamp5};
   position: absolute;
   display: flex;
-  top: ${({ $top }) => `${$top}%`};
+  /* 위쪽에 붙는 메모가 고정 헤더에 가리지 않게 한다. */
+  top: ${({ $top }) => `max(${$top}%, var(--header-height))`};
   left: ${({ $mode, $left }) =>
     $mode !== "desktop" ? `calc(100% / 6 * 1)` : `calc(100% / 6 * ${$left})`};
   word-break: keep-all;
