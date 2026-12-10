@@ -17,7 +17,6 @@ const Nav = ({ onCloseMenu }: { onCloseMenu?: () => void }) => {
         <NavItems key={label} $mode={mode}>
           <Text
             onClick={() => {
-              if (path === "/threeJs") return alert("서비스 준비중입니다");
               if (onCloseMenu) {
                 onCloseMenu();
                 setTimeout(() => {
