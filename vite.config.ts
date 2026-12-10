@@ -10,7 +10,6 @@ export default defineConfig({
       "@assets": path.resolve(__dirname, "src/assets"),
     },
   },
-  assetsInclude: ["**/*.glb"],
   server: {
     host: "0.0.0.0",
     port: 5175,
