@@ -177,6 +177,12 @@ const IconWrapper = styled(motion.div)`
   position: absolute;
   bottom: 0;
   right: 0;
+
+  /* 768px 이하에는 오른쪽 아래에 고정 햄버거 버튼이 있다(MobileHeader의 FixedButton:
+     bottom 2rem, 너비 100vw / 12). 아이콘이 버튼에 가리거나 화면 끝에서 잘리지 않게 버튼 위로 올린다. */
+  @media (max-width: 768px) {
+    bottom: calc(2rem + 100vw / 12 + 0.5rem);
+  }
   display: flex;
   justify-content: end;
   flex-wrap: wrap;
