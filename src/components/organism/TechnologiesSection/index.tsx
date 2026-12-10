@@ -60,6 +60,9 @@ const TechnologiesSection: React.FC = () => {
     centerIndex,
   } = useSlot();
 
+  // + 버튼은 반쯤 화면 밖에 있다가 hover하면 들어온다. hover가 없는 터치 기기에서는 처음부터 다 보이게 둔다.
+  const canHover = window.matchMedia("(hover: hover)").matches;
+
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -109,7 +112,7 @@ const TechnologiesSection: React.FC = () => {
         <AnimatePresence>
           {isSticky && (
             <ButtonWrapper
-              initial={{ x: "50%", opacity: 0 }}
+              initial={{ x: canHover ? "50%" : 0, opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               whileHover={{ x: 0 }}
@@ -163,6 +166,8 @@ const StickySection = styled.div`
 
 const ButtonWrapper = styled(motion.div)`
   ${({ theme }) => theme.responseWidth(0.25)};
+  /* 좁은 화면에서도 누를 수 있는 최소 크기 */
+  min-width: 44px;
   height: 50%;
   position: absolute;
   right: 0;
