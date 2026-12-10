@@ -46,7 +46,7 @@ export default DevPhilosophySection;
 const Container = styled.section`
   position: relative;
   background-color: ${({ theme }) => theme.COLORS.black};
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
