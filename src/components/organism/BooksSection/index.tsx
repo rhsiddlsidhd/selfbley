@@ -71,11 +71,13 @@ const SVGWrapper = memo(({ length }: { length: number }) => {
   );
 });
 
-const BooksSection = () => {
+const BooksSection = ({ prefetch }: { prefetch: boolean }) => {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { amount: "some" });
+  // 히어로 영상이 끝내 준비되지 않아도 섹션 한 화면 앞에서는 책을 받는다.
+  const isNear = useInView(containerRef, { margin: "0px 0px 100% 0px" });
   const mode = useScreenStore((state) => state.mode);
-  const { bookData } = useBookData();
+  const { bookData } = useBookData(prefetch || isNear);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
