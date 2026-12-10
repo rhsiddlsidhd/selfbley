@@ -10,8 +10,10 @@ import IntroText from "./IntroText";
 
 const HeroSection = ({
   animationProgress,
+  onLoaded,
 }: {
   animationProgress: AnimationProgressTypes;
+  onLoaded: () => void;
 }) => {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { amount: 0.5 });
@@ -54,7 +56,7 @@ const HeroSection = ({
         <Sign type={3} />
       </SVGContainer>
 
-      <Background isInView={isInView} />
+      <Background isInView={isInView} onLoaded={onLoaded} />
       <ScrollBars scrollYProgress={scrollYProgress} />
       {animationProgress === "SCALE" && <IntroText isInView={isInView} />}
     </HomeContainer>

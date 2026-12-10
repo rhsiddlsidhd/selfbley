@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookData } from "../components/organism/BooksSection";
 import { fetchApiHandler } from "../api/bookApi";
 
@@ -11,10 +11,16 @@ const BOOK_ISBNS = [
   "9788966263745", // 프론트엔드 성능 최적화 가이드
 ];
 
-const useBookData = () => {
+// enabled가 처음 true가 될 때 한 번만 요청한다.
+// StrictMode 개발 모드의 effect 재실행이나 enabled 재변경으로 중복 요청하지 않는다.
+const useBookData = (enabled: boolean) => {
   const [bookData, setBookData] = useState<BookData[]>([]);
+  const hasFetchedRef = useRef(false);
 
   useEffect(() => {
+    if (!enabled || hasFetchedRef.current) return;
+    hasFetchedRef.current = true;
+
     const fetchPromiseAll = async () => {
       const promises = BOOK_ISBNS.map((isbn) => fetchApiHandler(isbn));
       const responses = await Promise.all(promises);
@@ -26,7 +32,7 @@ const useBookData = () => {
     };
 
     fetchPromiseAll();
-  }, []);
+  }, [enabled]);
 
   return { bookData };
 };
