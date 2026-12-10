@@ -1,0 +1,105 @@
+{
+  "projects": [
+    {
+      "mode": "SINGLE",
+      "title": "new_invitation",
+      "overView": "Next Js로 만든 청첩장 만들기 서비스",
+      "socialLinks": [
+        {
+          "name": "github",
+          "icon": "public/github_icon8.svg",
+          "href": "https://github.com/rhsiddlsidhd/new_invitation"
+        },
+        {
+          "name": "tistory",
+          "icon": "https://t1.daumcdn.net/cfile/tistory/9935084A5B9541D014",
+          "href": "https://endless-growth.tistory.com/57"
+        }
+      ],
+      "thumbnail": "new_invitation.webp",
+      "deployUrl": "https://new-invitation-pi.vercel.app",
+      "technologies": {
+        "language": ["HTML", "CSS", "JAVASCRIPT", "TYPESCRIPT"],
+        "frontend": ["Tailwind", "Framer-motion", "Zustand", "NextJs"],
+        "backend": ["Mongoose", "MongoDB", "NextJs"]
+      },
+      "description": "회원 유저들을 대상으로 청첩장에 필요한 데이터를 받아 청첩장을 발급해주는 서비스 NextJS 기반 웹 포트폴리오 입니다. 실 유저는 bcrypt를 사용해 해시한 비밀번호와 함께 회원가입을 받고 로그인 유저는 jose lib로 발급 된 토큰을 Session Store에 저장하여 로그인 상태를 관리합니다. Tailwind(으)로 정적 스타일을, Motion(으)로 동적 스타일을 구분하여 UI 컴포넌트를 구성하고, Atomic Design 패턴을 적용해 아키텍쳐 설계하였습니다."
+    },
+    {
+      "mode": "TEAM",
+      "title": "yummy",
+      "overView": "위치 기반 카페 추천 서비스",
+      "socialLinks": [
+        {
+          "name": "github",
+          "icon": "public/github_icon8.svg",
+          "href": "https://github.com/rhsiddlsidhd/yummy"
+        },
+        {
+          "name": "tistory",
+          "icon": "https://t1.daumcdn.net/cfile/tistory/9935084A5B9541D014",
+          "href": "#"
+        }
+      ],
+      "thumbnail": "yummy.webp",
+      "deployUrl": "https://yummy-gilt.vercel.app/",
+      "technologies": {
+        "language": ["HTML", "CSS", "JAVASCRIPT"],
+        "frontend": ["Redux", "Axios"],
+        "backend": ["Firebase"]
+      },
+      "description": "다양한 디저트들 중에서 무엇을 먹을지 결정하지 못하는 우리의 모습을 생각하며 개발되었습니다. 자동으로 위치 기반 카페를 검색해주는 기능이 있으며, 해당 지역 날씨에 맞춰서 카페를 추천해주고 있습니다."
+    },
+    {
+      "mode": "SINGLE",
+      "title": "next-wiki-book",
+      "overView": "Wiki book C2C는 Next.Js 애플리케이션 개발에 사용되는 데모 애플리케이션",
+      "socialLinks": [
+        {
+          "name": "github",
+          "icon": "public/github_icon8.svg",
+          "href": "https://github.com/rhsiddlsidhd/wiki_book"
+        },
+        {
+          "name": "tistory",
+          "icon": "https://t1.daumcdn.net/cfile/tistory/9935084A5B9541D014",
+          "href": "#"
+        }
+      ],
+      "thumbnail": "wiki_book.webp",
+      "deployUrl": "https://wiki-book-pdak.vercel.app/",
+      "technologies": {
+        "language": ["HTML", "CSS", "JAVASCRIPT", "TYPESCRIPT"],
+        "frontend": ["NextJs", "React", "styled-components", "swr"],
+        "etc": ["Github", "Storybook", "Vercel"]
+      },
+      "description": "wiki book 레퍼런스의 Page Router 기반에서 Next.js App Router 구조로 마이그레이션 하였습니다. Next Js를 학습을 목표로 프로젝트를 진행하였으며, 이번 계기로 SSR과 CSR의 차이에 대해 명확한 이해와 레퍼런스의 코드를 분석하며 학습하는데 집중하였습니다. 데모 시연을 위해 아래 계정으로 로그인할 수 있습니다. \nID: user / PW: password"
+    },
+    {
+      "mode": "SINGLE",
+      "title": "selfbley",
+      "overView": "selfbley는 Interactive 한 개인 PORTFOLIO 입니다.  ",
+      "socialLinks": [
+        {
+          "name": "github",
+          "icon": "public/github_icon8.svg",
+          "href": "https://github.com/rhsiddlsidhd/selfbley"
+        },
+        {
+          "name": "tistory",
+          "icon": "https://t1.daumcdn.net/cfile/tistory/9935084A5B9541D014",
+          "href": "https://endless-growth.tistory.com/55"
+        }
+      ],
+
+      "technologies": {
+        "language": ["HTML", "CSS", "JAVASCRIPT", "TYPESCRIPT"],
+        "frontend": ["React", "styled-components", "Framer-motion", "Zustand"],
+        "etc": ["Github"]
+      },
+      "thumbnail": "selfbley.webp",
+      "deployUrl": "https://selfbley.vercel.app/",
+      "description": "다양한 애니메이션을 활용하여 인터렉티브한 경험을 극대화한 개인 포트폴리오 입니다. 복잡한 애니메이션 구현을 보다 효율적으로 구현하고 관리하기 위해 Framer-motion 라이브러리를 도입하였습니다. 또한 다수의 이미지와 비디오를 포함한 컴포넌트들을 최적화 하여 페이지 로딩 속도와 같은 페이지 성능 향상을 이루었습니다."
+    }
+  ]
+}
