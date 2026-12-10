@@ -1,126 +1,78 @@
-# PORTFOLIO
+# selfbley
 
-총 5페이지로 이루어진 About Me 포트폴리오 입니다: HOME,THREEJS,PROJECT,BOOK,CONTACT
+> 다양한 애니메이션으로 인터랙티브한 경험을 강조한 개인 포트폴리오
 
-## ARCHTECTURE
+- [selfbley 배포 사이트](https://selfbley.vercel.app/)
+- [Tistory 프로젝트 회고 글](https://endless-growth.tistory.com/55)
 
-- React + Typescript 기반의 포트폴리오 웹 사이트
-- Atomic Design 패턴을 적용한 컴포넌트 구조
+![selfbley 미리보기](public/selfbley.webp)
+
+## 주요 기능
+
+- **HOME**: 프로필, 취미, FAQ, 개발 철학, 기술 스택, 읽은 책을 섹션별 스크롤 애니메이션과 패럴랙스로 소개. 읽은 책 정보는 카카오 책 검색 API로 가져옴
+- **PROJECT**: `ALL / TEAM / SINGLE` 필터로 프로젝트를 분류하고 썸네일, 배포 링크, 기술 스택, 설명을 제공
+- **BOOK**: 개발 서적 리뷰와 학습 기록 상세 페이지
+- **CONTACT**: Email, GitHub, Tistory 연락처 제공
+
+## 기술 스택
+
+- **Language**: TypeScript
+- **Frontend**: React 19, React Router 7, styled-components, Motion(Framer Motion), Zustand
+- **Backend**: Vercel Functions (카카오 책 검색 API 프록시)
+- **Etc**: Vite, ESLint, Vercel
+
+## 아키텍처
+
+Atomic Design 패턴으로 컴포넌트를 나누고, 전역 상태는 Zustand store로 관리합니다. 프로젝트 데이터는 루트의 `db.json`을 직접 import하고, 카카오 API 키는 서버리스 함수(`api/search.js`) 안에만 둡니다.
 
 ```
-SELFBLEY
-├─src
-│ ├─📂api # api 모음
-│ │ └─ ...
-│ ├─📂components
-│ │ ├─📂atoms # Text, Button, Image UI 가장 작은 단위 컴포넌트
-│ │ │ ├─📂Text
-│ │ │ │ └─📃index.tsx
-│ │ │ └─ ...
-│ │ ├─📂molecules # 여러 atoms을 조합한 하나의 기능 또는 UI 블록 컴포넌트
-│ │ │ ├─📂 FixedButton # Button + UI
-│ │ │ │ └─📃index.tsx
-│ │ │ ├─📂 Marquee # Text + Animation
-│ │ │ │ └─📃index.tsx
-│ │ │ ├─📂 BookCard # Text + navigation
-│ │ │ │ └─📃index.**tsx**
-│ │ │ └─ ...
-│ │ ├─📂organism # 여러 molecules / atoms을 조합해 복합적인 UI 섹션을 구성하는 단위
-│ │ │ ├─📂 BookSection
-│ │ │ │ ├─📃BookBackground.tsx # BookSection 배경 연출 및 스크롤에 따른 시각 효과 담당
-│ │ │ │ ├─📃BookList.tsx # 책 데이터를 기반으로 카드 리스트를 렌더링
-│ │ │ │ └─📃index.tsx # 책 섹션 레이아웃 및 스크롤 애니메이션 제어
-│ │ │ └─ ...
-│ │ ├─📂template # 페이지의 레이아웃 구조
-│ │ │ ├─📂container
-│ │ │ │ ├─📂SVGContainer
-│ │ │ │ │ └─📃index.tsx
-│ │ │ │ └─ ...
-│ │ │ └─ ...
-│ │ └─📂transition
-│ │   ├─📂FlipTransition
-│ │   │ └─📃index.tsx
-│ │   └─ ...
-│ ├─📂contants
-│ │ └─ ...
-│ ├─📂hooks
-│ │ └─ ...
-│ ├─📂layout
-│ │ └─ ...
-│ ├─📂pages # 라우트별 페이지 컴포넌트
-│ │ └─ ...
-│ ├─📂stores # Zustand 전역 상태 관리
-│ │ ├─📃useScreenStore.ts # 브라우저 반응형 상태
-│ │ └─ ...
-│ ├─📂styles
-│ │ └─ ...
-│ ├─📂types
-│ │ └─ ...
-│ ├─📃App.tsx # React Route
-│ └─ ...
-└─📃README.md
+selfbley
+├─ api/              # Vercel Functions (카카오 책 검색 프록시)
+├─ db.json           # 프로젝트 목록 데이터
+├─ public/           # 이미지, 폰트, 비디오
+└─ src/
+   ├─ api/           # 클라이언트 API 호출
+   ├─ components/
+   │  ├─ atoms/      # Text, Button, Image 등 최소 단위
+   │  ├─ molecules/  # atoms를 조합한 기능 블록
+   │  ├─ organism/   # 여러 블록을 조합한 UI 섹션
+   │  ├─ template/   # 페이지 레이아웃
+   │  └─ transition/ # 페이지 전환 애니메이션
+   ├─ pages/         # 라우트별 페이지
+   ├─ stores/        # Zustand 전역 상태
+   ├─ hooks/
+   ├─ constants/
+   ├─ styles/
+   └─ types/
 ```
 
-## 외부 데이터 연동
+## 시작하기
 
-### 1. My JSON Server (Serverless)
+### 요구 환경
 
-- GitHub의 `db.json` 파일을 REST API로 제공
-- 엔드포인트: `/projects`
-- 프로젝트 목록 및 상세 정보 제공
+- Node.js 18 이상 (Vite 6 요구 사항)
 
-### 2. Naver Book API (Proxy)
+### 설치 및 실행
 
-- **보안**: API 키 등 민감 정보의 클라이언트 노출 방지
-- **구현**: GitHub 서버리스 함수를 통한 프록시 요청
-- **사용법**: `/api/search?q={keyword}` → Naver Book API 호출 → 결과 반환
+```bash
+npm install
+npm run dev
+```
 
-## HOMEPAGE
+책 검색은 상대경로 `/api/search`로 요청합니다. 개발 모드에서는 Vite `server.proxy`가 `/api` 요청을 `http://localhost:8080`으로 넘기므로, 검색을 쓰려면 `api/search.js`를 8080 포트로 띄워야 합니다(예: `vercel dev --listen 8080`).
 
-- 개발자 소개 및 개인 정보를 담은 메인 페이지
-- 다양한 섹션으로 구성된 자기소개:
-  - 개인 프로필 및 기본 정보
-  - 취미와 관심사
-  - 개발 관련 FAQ
-  - 개발 철학과 가치관
-  - 보유 기술 스택
-  - 읽은 개발 서적 목록
-- 섹션별 고유한 애니메이션과 인터랙티브 요소
-- 스크롤 기반 패럴랙스 및 다양한 시각 효과
+### 환경변수
 
-## PROJECT
+`.env.example`을 복사해 `.env`를 만들고 값을 채웁니다.
 
-- 개발 학습 과정에서 진행한 프로젝트를 모아둔 페이지
-- `ALL, TEAM, SINGLE` 필터로 프로젝트 유형별 분류 가능
-- 각 프로젝트의 Github 및 Tistory 제공
-- 각 프로젝트의 상세 정보 제공:
-  - 프로젝트 제목 및 개요
-  - 프로젝트 썸네일 이미지
-  - 실제 배포 사이트 링크
-  - 사용된 기술 스택 및 라이브러리
-  - 프로젝트 설명 및 주요 기능
+```bash
+cp .env.example .env
+```
 
-## BOOK
+| 변수 | 필수 | 노출 | 설명 |
+| --- | --- | --- | --- |
+| `KAKAO_REST_API_KEY` | O | 서버 | 카카오 책 검색 API REST API 키 |
 
-- 개발 서적 리뷰 및 학습 **기록** 페이지
-- 책 카드 클릭을 통해 접근하는 상세 페이지
-- 읽은 책에 대한 개인적인 후기와 핵심 내용 정리
-- 개발 지식 습득 과정과 성장 기록 공유
+### 외부 연동
 
-## THREEJS
-
-- THREEJS를 바탕으로 디자인한 PAGE
-- 서비스 준비중입니다.
-
-## CONTACT
-
-- 연락처 정보 및 문의 페이지
-- Email, Github, Tistory 제공
-
-## Technology
-
-- typescript
-- styled-component
-- Framer Motion
-- React
-- Zustand
+- **Kakao 책 검색 API**: `/api/search?isbn={ISBN13}` 요청을 `api/search.js`가 받아 카카오 API로 조회하고, 화면에서 쓰는 형태로 바꿔 돌려줍니다. API 키가 클라이언트에 노출되지 않습니다.
