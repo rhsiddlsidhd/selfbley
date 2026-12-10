@@ -47,6 +47,7 @@ const Container = styled.section`
   position: relative;
   background-color: ${({ theme }) => theme.COLORS.black};
   height: 100dvh;
+  padding-top: var(--header-height);
   display: flex;
   flex-direction: column;
   overflow: hidden;
