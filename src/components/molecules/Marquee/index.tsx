@@ -67,4 +67,9 @@ const MarqueeTrack = styled(motion.div)<{ $bgColor?: COLORS_KEY }>`
   display: flex;
   background-color: ${({ theme, $bgColor }) =>
     $bgColor ? theme.COLORS[$bgColor] : theme.COLORS.black};
+
+  /* 반복 문구 사이 간격. gap 대신 항목마다 같은 여백을 줘야 -50% 이동 시 이음매가 맞는다. */
+  & > * {
+    padding-right: 0.5em;
+  }
 `;
