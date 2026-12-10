@@ -156,7 +156,7 @@ const StickySection = styled.div`
   ${({ theme }) => theme.FLEX_CENTER}
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   z-index: 5;
 `;

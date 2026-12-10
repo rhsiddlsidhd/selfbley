@@ -57,8 +57,11 @@ const MarqueeContainer = styled.div<{
   justify-content: ${({ $reverse }) => ($reverse ? "end" : "start")};
   transform: ${({ $deg }) => `rotate(${$deg}deg)`};
 
+  /* 기본 크기는 너비로만 정해서 가로 화면에서 섹션 높이를 넘었다. 화면 높이의 35%를 상한으로 둔다. */
   font-size: ${({ theme, $fontSize }) =>
-    $fontSize ? theme.FONT_SIZE[$fontSize] : "clamp(4rem, 25vw, 14rem)"};
+    $fontSize
+      ? theme.FONT_SIZE[$fontSize]
+      : "min(clamp(4rem, 25vw, 14rem), 35dvh)"};
   /* overflow: hidden; */
 `;
 

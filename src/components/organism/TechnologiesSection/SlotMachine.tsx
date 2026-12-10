@@ -53,7 +53,8 @@ const SlotMachine = ({
               <div
                 style={{
                   position: "relative",
-                  fontSize: isCenter ? "4vw" : "3vw",
+                  // 좁은 화면에서 vw만으로는 글자가 너무 작아져서 최소 크기를 둔다.
+                  fontSize: isCenter ? "max(1.25rem, 4vw)" : "max(1rem, 3vw)",
                   fontWeight: isCenter ? "bold" : "lighter",
                 }}
               >
